@@ -4,8 +4,9 @@
 
 A small [Claude Code](https://claude.com/claude-code) skill for Windows. When a task needs a secret, Claude opens a window. You paste, click Save, and the value goes straight to Windows Credential Manager. Click Test to try it on the spot. Claude only gets `api_key: saved` and `test: 200 ok`.
 
-![The window: one masked field for a GitHub token, a Save button, and a Test button under the name of the host that will receive the secret](docs/window.png)
-<!-- Replace with a short GIF recorded with a fake key. The window shows your Windows account name: hide it before publishing. -->
+![A key is pasted into the masked field and saved, the Test button returns 200 ok, and Claude only sees "api_key: saved" and "test: 200 ok"](docs/demo.gif)
+
+<sub>Recorded with a fake key against a local test server. The cursor and the account name were drawn in afterwards.</sub>
 
 ## Why
 - Secrets pasted in chat end up in the transcript.

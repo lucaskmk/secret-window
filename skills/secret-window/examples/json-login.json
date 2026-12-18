@@ -1,0 +1,21 @@
+{
+  "service": "my-app",
+  "fields": [
+    {
+      "name": "email",
+      "label": "Email"
+    },
+    {
+      "name": "password",
+      "label": "Password"
+    }
+  ],
+  "test": {
+    "method": "POST",
+    "url": "https://api.example.com/login",
+    "json": {
+      "email": "{{email}}",
+      "password": "{{password}}"
+    }
+  }
+}

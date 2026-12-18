@@ -1,0 +1,12 @@
+{
+  "service": "my-app",
+  "fields": [
+    "api_key"
+  ],
+  "test": {
+    "url": "https://api.example.com/v1/me",
+    "headers": {
+      "X-Api-Key": "{{api_key}}"
+    }
+  }
+}

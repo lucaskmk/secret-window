@@ -1,0 +1,7 @@
+{
+  "name": "secret-window",
+  "description": "Collect API keys, passwords and tokens on Windows through a local paste window, so they never enter the chat",
+  "author": { "name": "lucaskmk", "url": "https://github.com/lucaskmk" },
+  "homepage": "https://github.com/lucaskmk/secret-window",
+  "license": "MIT"
+}

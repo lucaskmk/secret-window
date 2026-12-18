@@ -1,0 +1,6 @@
+{
+  "name": "lucaskmk",
+  "description": "A Claude Code skill that collects secrets on Windows without showing them to the agent",
+  "owner": { "name": "lucaskmk" },
+  "plugins": [{ "name": "secret-window", "source": "./", "description": "Collect API keys, passwords and tokens on Windows through a local paste window, so they never enter the chat" }]
+}

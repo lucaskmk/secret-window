@@ -1,0 +1,14 @@
+{
+  "service": "my-app",
+  "fields": [
+    "user",
+    "password"
+  ],
+  "test": {
+    "url": "https://api.example.com/v1/me",
+    "basicAuth": [
+      "user",
+      "password"
+    ]
+  }
+}

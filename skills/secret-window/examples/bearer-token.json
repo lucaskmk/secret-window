@@ -1,0 +1,15 @@
+{
+  "service": "github",
+  "fields": [
+    {
+      "name": "token",
+      "label": "GitHub token"
+    }
+  ],
+  "test": {
+    "url": "https://api.github.com/user",
+    "headers": {
+      "Authorization": "Bearer {{token}}"
+    }
+  }
+}

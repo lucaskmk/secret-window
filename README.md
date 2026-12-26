@@ -25,7 +25,8 @@ Needs Windows with Windows PowerShell 5.1, which is built in. There is nothing e
 
 ## What it does
 - Masked fields where Ctrl+V works
-- Rejects invisible characters, stray spaces and values that are too long
+- Rejects invisible characters, stray spaces, values that are too long, and pastes with more than one line
+- Says when a value is already saved, before you replace it
 - Reads each value back to confirm that it was saved correctly
 - Tests the credential on the spot against any HTTP API, and shows only the status code
 - Can save under another Windows account, for scheduled tasks and services, and blocks saving under the wrong one
@@ -48,7 +49,7 @@ powershell -NoProfile -STA -ExecutionPolicy Bypass -File skills\secret-window\sc
 ```
 [`examples`](skills/secret-window/examples) also covers API key headers, basic auth, JSON logins and OAuth client credentials. With the skill, Claude writes this file for you.
 
-The window shows which host will receive the secret. Tests require HTTPS (except on localhost) and do not follow redirects.
+The window shows the host, method and path that will receive the secret. A look-alike host is shown in its real form (`xn--...`). Tests require HTTPS (except on localhost) and do not follow redirects.
 
 ## Use it without Claude
 ```powershell
@@ -56,8 +57,16 @@ powershell -NoProfile -STA -ExecutionPolicy Bypass -File skills\secret-window\sc
 ```
 Add `-Check` to see which secrets exist, without showing them. Use `-SelfTest` on its own to run a test with fake values, which it removes afterwards.
 
+## Limits
+- One line, up to 1280 characters. PEM and SSH keys and JSON key files do not fit.
+- If Python's `keyring` already holds the same service and name, that value is replaced too.
+
 ## What it does not protect against
-This keeps secrets out of the chat, files and logs. It is not a sandbox. Any program running as your Windows user can read that user's Credential Manager entries, including an agent with shell access. The skill tells Claude not to do that, but Windows does not enforce it. Clear your clipboard after pasting, and check whether clipboard history is on.
+This keeps secrets out of the chat, files and logs. It is not a sandbox. Any program running as your Windows user can read that user's Credential Manager entries, including an agent with shell access. The skill tells Claude not to do that, but Windows does not enforce it.
+
+Read the host and path before you click Test. The agent writes them, and even a site you know can have a path that publishes what it receives, such as `POST /gists` on GitHub.
+
+Clear your clipboard after pasting, and check whether clipboard history is on.
 
 ## License
 MIT

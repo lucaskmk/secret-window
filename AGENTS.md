@@ -18,6 +18,6 @@ A Claude Code skill for Windows: a local window where a person pastes secrets, w
 ## Conventions
 - `.ps1` files are ASCII-only: Windows PowerShell 5.1 reads a `.ps1` without BOM as ANSI.
 - The script prints field names and statuses, never a value, a response body or a header.
-- Tests go to HTTPS hosts only (plus localhost) and never follow redirects. Keep both.
+- Tests go to HTTPS hosts only (plus localhost) and never follow redirects. The window shows the complete host in ASCII form. Keep all three.
 - The plugin is the repo root; the skill lives in `skills\secret-window` with its script and examples, so it also works when that folder is copied alone.
 - No dependencies. Keep it that way: the point is zero install on Windows.

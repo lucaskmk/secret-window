@@ -18,6 +18,8 @@ The user pastes the secret into a window. You only learn whether it was saved an
 
 1. Choose a service name (usually the app's name) and field names such as `api_key`.
 2. Find out which Windows account will run the code. Credential Manager is per account.
+   Secrets have one line and at most 1280 characters. PEM or SSH keys and JSON key files do not fit: tell the user, and let them place the file themselves.
+   Run `-Check` first. If a field is `present`, ask before you open the window to replace it.
 3. Same account as this session: tell the user a window will open, then run this in the background, since it waits until they close it:
    ```powershell
    powershell -NoProfile -STA -ExecutionPolicy Bypass -File "<skill>\scripts\secret-window.ps1" -Service my-app -Fields api_key,password
@@ -26,8 +28,8 @@ The user pastes the secret into a window. You only learn whether it was saved an
 4. To let the user test on the spot, write a small JSON file and pass `-Config file.json` instead of `-Service` and `-Fields`. Start from the closest file in `<skill>\examples`: bearer token, API key header, basic auth, JSON login or OAuth client credentials.
    - Write `{{field}}` where a saved value goes. Never put a real secret in the file.
    - Take the URL from the provider's official documentation. Pick a read-only endpoint, or the login itself.
-   - Tell the user which host will receive the secret. The window shows it too.
-   - The output gains a line such as `test: 200 ok`, `test: 401 rejected` or `test: not run`. Exit code 4 means that the test failed.
+   - Tell the user which host, method and path will receive the secret. The window shows them too. Never use an endpoint that creates or publishes something.
+   - The output gains a line such as `test: 200 ok`, `test: 401 rejected` or `test: not run` (also when a value was saved after the last test). Exit code 4 means that the test failed.
    - A 200 proves only that the endpoint accepted the request. Some APIs return 200 with an error in the body, which the window does not show.
 5. Another account, such as the one behind a scheduled task: give the user this command to run. They type that account's password at the `runas` prompt. The script's path must have no spaces and be readable by that account.
    ```powershell
